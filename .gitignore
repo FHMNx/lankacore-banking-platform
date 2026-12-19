@@ -1,0 +1,25 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+out/
+
+# Maven & Java
+target/
+.mvn/wrapper/maven-wrapper.jar
+*.log
+
+# Environment & Secrets
+.env
+.env.local
+*.pem
+*.jks
+
+# Frontend (Node / Next.js)
+node_modules/
+.next/
+dist/
+
+# OS Files
+.DS_Store
+Thumbs.db

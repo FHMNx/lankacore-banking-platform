@@ -1,0 +1,8 @@
+               Service                  Port
+
+service-registry (Eureka Server)   -    8761
+api-gateway                        -    8080
+account-service                    -    8081
+transaction-service                -    8082
+customer-service (KYC)             -    8083
+notification-audit-service         -    8084

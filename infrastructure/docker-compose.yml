@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lankacore-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: lankacore
+      POSTGRES_PASSWORD: lankacore_secret
+      POSTGRES_DB: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres/init-databases.sql:/docker-entrypoint-initdb.d/init-databases.sql:ro
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U lankacore" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - lankacore-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: lankacore-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - lankacore-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  lankacore-network:
+    driver: bridge
